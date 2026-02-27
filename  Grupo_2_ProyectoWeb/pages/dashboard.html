@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+   <header class="top-bar">
+    <div class="left-section">
+        <div class="menu-icon">☰</div>
+    </div>
+
+    <div class="right-section">
+        <div class="actions">
+            <span class="icon-search"></span>
+            <span class="icon-fullscreen"></span>
+        </div>
+
+        <div class="user-dropdown">
+            <span class="user-name">Usuario</span>
+            <div class="dropdown-content">
+                <a href="/pages/login.html" class="logout-btn" id="logoutBtn">
+                    <span class="power-icon">⏻</span> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <h2>Sistema Amelia</h2>
+        </div>
+
+        <nav>
+            <div class="sidebar-search">
+                <input type="text" placeholder="buscar">
+                <button>🔍</button>
+            </div>
+
+            <ul>
+                <li class="active">⚙ Configuración</li>
+                <li class="nav-item">
+                    Páginas
+                    <span class="badge green">4</span>
+                </li>
+
+                <div class="section-title">AJUSTES DE CUENTA</div>
+
+                <li>Perfil</li>
+                <li>Cambiar Contraseña</li>
+               
+                <div class="section-title">ETIQUETAS</div>
+
+                <li class="label-item"> <span class="dot red"></span><span class="label-text">Reportes</span></li>
+                <li class="label-item"><span class="dot yellow"></span> <span class="label-text">Tareas Pendientes</span></li>
+                <li class="label-item"><span class="dot blue"></span> <span class="label-text">Avisos Escolares</span></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="content">
+        <div class="content-header">
+            <h2>Dashboard</h2>
+        </div>
+        <div class="content-body">
+            <p>Bienvenido al panel administrativo.</p>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+/* ============================
+   VARIABLES INSTITUCIONALES
+============================ */
+:root {
+    --azul: #0b1838;
+    --naranja: #F68121;
+    --gris-fondo: #f4f6f9;
+    --blanco: #ffffff;
+    --sidebar-dark: var(--azul);
+    --borde-light: #dee2e6;
+}
+
+/* ============================
+   RESET GENERAL
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, 
+                 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background: var(--gris-fondo);
+    overflow-x: hidden;
+}
+
+/* ============================
+   LOGIN & REGISTRO
+============================ */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--azul), #162447);
+    padding: 20px; /* Espacio de seguridad para móviles */
+}
+
+.card {
+    background: var(--blanco);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.card h2 {
+    margin-bottom: 25px;
+    color: var(--azul);
+    font-size: 1.6rem;
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--borde-light);
+    font-size: 16px; /* 16px evita el zoom automático en Safari/iPhone */
+    transition: 0.3s;
+}
+
+.card input:focus {
+    border-color: var(--naranja);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(246,129,33,0.2);
+}
+
+.card button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--naranja);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background: #e96f0f;
+    transform: translateY(-2px);
+}
+
+.link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.link a {
+    text-decoration: none;
+    color: var(--azul);
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   BARRA SUPERIOR (TOP BAR)
+============================ */
+.top-bar {
+    background: var(--blanco);
+    height: 57px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--borde-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.user-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--blanco);
+    min-width: 180px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #e1e1e1;
+    margin-top: 10px;
+    z-index: 1001;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.power-icon {
+    color: #dc3545;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================
+   LAYOUT & SIDEBAR
+============================ */
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-dark);
+    color: #c2c7d0;
+    min-height: 100vh;
+}
+
+.logo {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background: var(--blanco);
+    color: var(--azul);
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.sidebar-search {
+    padding: 15px;
+    display: flex;
+}
+
+.sidebar-search input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px; /* Mejor usabilidad en móvil */
+}
+
+.sidebar-search button {
+    width: 40px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    color: #c2c7d0;
+    cursor: pointer;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 10px;
+}
+
+.sidebar li {
+    padding: 10px 12px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.2s;
+    font-size: 15px;
+}
+
+.sidebar li:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.sidebar li.active {
+    background: var(--naranja);
+    color: white;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    border: 2px solid;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.dot.red { border-color: #dc3545; }
+.dot.yellow { border-color: #ffc107; }
+.dot.blue { border-color: #17a2b8; }
+
+.section-title {
+    padding: 15px 12px 5px;
+    font-size: 11px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+}
+
+/* ============================
+   CONTENIDO
+============================ */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ============================
+   RESPONSIVE (OPTIMIZADO)
+============================ */
+@media (max-width: 768px) {
+    .sidebar { 
+        display: none; /* Se oculta el sidebar en tablets y móviles */
+    }
+    
+    .layout { 
+        flex-direction: column; 
+    }
+
+    .container {
+        padding: 10px; /* Margen externo reducido en pantallas pequeñas */
+    }
+
+    .card {
+        padding: 30px 20px; /* Menos espacio interno para aprovechar la pantalla */
+        max-width: 95%; /* Ocupa casi todo el ancho pero sin tocar los bordes */
+    }
+
+    .card h2 {
+        font-size: 1.4rem; /* Texto un poco más pequeño para que quepa bien */
+    }
+
+    .top-bar {
+        padding: 0 10px;
+    }
+
+    /* Ajuste para que el dropdown no se salga de la pantalla en móvil */
+    .dropdown-content {
+        right: 10px;
+        min-width: 150px;
+    }
+}
+
+/* Optimización extra para pantallas muy pequeñas (iPhone SE, etc) */
+@media (max-width: 375px) {
+    .card {
+        padding: 25px 15px;
+    }
+    
+    .card h2 {
+        font-size: 1.2rem;
+    }
+}
